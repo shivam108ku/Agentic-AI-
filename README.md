@@ -11,3 +11,6 @@ A personal repository for learning and experimenting with AI and Agentic AI conc
 - Memory & Planning
 - Evaluation & Safety
 - Practical Projects & Experiments
+
+## Packages 
+ - Using uv Package Manager
