@@ -16,5 +16,5 @@ def ask_groq(question: str) -> str:
     return response.choices[0].message.content
 
 if __name__ == "__main__":
-    question = "In one short sentence, what does an AI agent do that a plain chatbot can't?"
+    question = "hi"
     print(ask_groq(question))
