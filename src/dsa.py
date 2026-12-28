@@ -24,9 +24,11 @@
 
 # for shallwo copy 
 
-a = [1,3,4,45]
+# a = [1,3,4,45]
  
-b = a.copy()
-b[0] = 100
-print(b)
-print(a)
+# b = a.copy()
+# b[0] = 100
+# print(b)
+# print(a)
+
+
