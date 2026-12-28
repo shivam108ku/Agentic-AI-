@@ -26,3 +26,32 @@ def about_root():
         "message":"Welcome to about", "status":"healthy"
     }
 
+
+@app.get("/orders")
+def list_orders():
+    return{
+        "orders":[
+            {"id" : 1, "item": "Butter Chicken1", "status": "delivered"},
+            {"id" : 2, "item": "Butter Chicken2", "status": "preparing"},
+            {"id" : 3, "item": "Butter Chicken3", "status": "delivered"},
+        ]
+    }
+
+@app.get("/orders/status")
+def order_status():
+    return {
+        "total_today": 2_30_40,
+        "top_city": "Bengaluru"
+    }
+
+
+
+@app.get("/debug/request")
+async def debug_root(request: Request):
+    return {
+        "method":request.method,
+        "url": str(request.url),
+        "headers":dict(request.headers),
+        "path_params": request.path_params,
+        "quesry_params": dict(request.query_params)
+    }
