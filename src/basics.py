@@ -55,3 +55,19 @@ async def debug_root(request: Request):
         "path_params": request.path_params,
         "quesry_params": dict(request.query_params)
     }
+
+
+    @app.get(
+        "/orders/active",
+        summary="Get Active Orders",
+        description=(
+            "Returns all the list"
+        ),
+        tags=["orders"],
+    )
+    def order_status():
+        return{
+            "active_orders":[
+                {"id":1, }
+            ]
+        }
