@@ -57,17 +57,17 @@ async def debug_root(request: Request):
     }
 
 
-    @app.get(
-        "/orders/active",
-        summary="Get Active Orders",
-        description=(
-            "Returns all the list"
-        ),
-        tags=["orders"],
-    )
-    def order_status():
-        return{
-            "active_orders":[
-                {"id":1, }
-            ]
-        }
+@app.get(
+    "/orders/active",
+    summary="Get Active Orders",
+    description=(
+        "Returns all the list"
+    ),
+    tags=["orders"],
+)
+def get_active_orders():
+    return {
+        "active_orders": [
+            {"id": 1, "item": "New world"}
+        ]
+    }
