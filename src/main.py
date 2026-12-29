@@ -1,12 +1,20 @@
 from fastapi import FastAPI
-import uvicorn
-app = FastAPI()
+
+from src.data import menu_items
+from src.models import MenuResponse
+
+app = FastAPI(title="My Point", description="Read Only")
+
 
 @app.get("/")
-def read_root():
-    return {"message": "Welcome to Bihar",
-     "status":"healthy"}
+def root():
+    return {"message": "Welcome Back"}
 
 
-if __name__ == "__main__":
-    uvicorn.run("src.main:app", host="127.0.0.1", port=8000, reload=True)
+@app.get("/menu", response_model=MenuResponse)
+def get_menu():
+    return {
+        "status": "success",
+        "count": len(menu_items),
+        "items": menu_items,
+    }
